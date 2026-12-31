@@ -14,7 +14,7 @@
 (async () => {
   try {
     const hex = (location.hash.match(/[0-9a-f]{32}/i) || [])[0];
-    const raw = new Uint8Array(await (await fetch('sky.bin?v=1798738303679')).arrayBuffer());
+    const raw = new Uint8Array(await (await fetch('sky.bin?v=1798738685712')).arrayBuffer());
     const key = await crypto.subtle.importKey('raw', Uint8Array.from(hex.match(/../g), h => parseInt(h, 16)), 'AES-GCM', false, ['decrypt']);
     const html = new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: raw.slice(0, 12) }, key, raw.slice(12)));
     document.open(); document.write(html); document.close();
