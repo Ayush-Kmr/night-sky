@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="referrer" content="no-referrer">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>✨</title>
 <link rel="icon" href="data:,">
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0d0b24;color:#ffdcb8;font:1.2rem Georgia,serif}</style>
@@ -14,7 +14,7 @@
 (async () => {
   try {
     const hex = (location.hash.match(/[0-9a-f]{32}/i) || [])[0];
-    const raw = new Uint8Array(await (await fetch('sky.bin?v=1798739765040')).arrayBuffer());
+    const raw = new Uint8Array(await (await fetch('sky.bin?v=1798740122765')).arrayBuffer());
     const key = await crypto.subtle.importKey('raw', Uint8Array.from(hex.match(/../g), h => parseInt(h, 16)), 'AES-GCM', false, ['decrypt']);
     const html = new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: raw.slice(0, 12) }, key, raw.slice(12)));
     document.open(); document.write(html); document.close();
